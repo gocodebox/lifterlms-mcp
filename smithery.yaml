@@ -1,0 +1,30 @@
+name: lifterlms-mcp
+description: MCP server for LifterLMS — manage courses, lessons, memberships, enrollments, and student progress via AI
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - WP_URL
+      - WP_APP_USER
+      - WP_APP_PASSWORD
+    properties:
+      WP_URL:
+        type: string
+        description: WordPress site URL (e.g. https://mysite.com)
+      WP_APP_USER:
+        type: string
+        description: WordPress admin username
+      WP_APP_PASSWORD:
+        type: string
+        description: WordPress Application Password
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['src/index.js'],
+      env: {
+        WP_URL: config.WP_URL,
+        WP_APP_USER: config.WP_APP_USER,
+        WP_APP_PASSWORD: config.WP_APP_PASSWORD,
+      },
+    })
