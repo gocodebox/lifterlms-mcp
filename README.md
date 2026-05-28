@@ -63,7 +63,7 @@ Ask your AI assistant things like:
 
 ## Tools
 
-39 tools total, organized by resource. Every tool maps to one LifterLMS REST API call (`/wp-json/llms/v1/*`).
+44 tools total, organized by resource. LifterLMS tools map to `/wp-json/llms/v1/*`; WordPress page tools map to `/wp-json/wp/v2/pages` for handbook-style and landing-page content.
 
 ### Courses (7 tools)
 | Tool | Description |
@@ -135,6 +135,18 @@ Ask your AI assistant things like:
 | `get_progress` | Get progress in a course/lesson |
 | `update_progress` | Mark lessons complete |
 | `delete_progress` | Reset progress |
+
+### Pages (5 tools)
+
+Generic WordPress page CRUD for non-LifterLMS content. Use these for handbook pages, top-level landing pages, and anything that lives outside the LifterLMS course/membership structure. Content accepts Gutenberg block markup.
+
+| Tool | Description |
+|------|-------------|
+| `list_pages` | List pages with search, parent filter, and pagination |
+| `get_page` | Get page by ID. Use `context=edit` for raw block markup |
+| `create_page` | Create a new page (Gutenberg block markup or HTML) |
+| `update_page` | Update title, slug, status, parent, content |
+| `delete_page` | Trash a page (`force=true` for permanent deletion) |
 
 ## Resources
 
