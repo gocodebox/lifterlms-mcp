@@ -114,7 +114,16 @@ Organized by resource. Each tool maps to one LifterLMS REST API call.
 | `update_progress` | PATCH | `/llms/v1/students/{id}/progress/{post_id}` | Mark lessons complete, update progress |
 | `delete_progress` | DELETE | `/llms/v1/students/{id}/progress/{post_id}` | Reset progress |
 
-**Total: 39 tools** covering the full LifterLMS content and enrollment lifecycle.
+#### Pages (WordPress, not LifterLMS)
+| Tool | Method | Endpoint | Description |
+|------|--------|----------|-------------|
+| `list_pages` | GET | `/wp/v2/pages` | List WordPress pages (handbook pages, landing pages, etc.) |
+| `get_page` | GET | `/wp/v2/pages/{id}` | Get page details, with `context=edit` for raw block markup |
+| `create_page` | POST | `/wp/v2/pages` | Create a new page (Gutenberg block markup or HTML) |
+| `update_page` | PATCH | `/wp/v2/pages/{id}` | Update title, content, slug, status, parent |
+| `delete_page` | DELETE | `/wp/v2/pages/{id}` | Trash a page (`force=true` for permanent deletion) |
+
+**Total: 44 tools** covering the full LifterLMS content and enrollment lifecycle, plus generic WordPress page CRUD for handbook-style content.
 
 ### Resources (Read-Only Context)
 
