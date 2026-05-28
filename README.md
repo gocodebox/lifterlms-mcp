@@ -6,22 +6,34 @@ Works with **Claude Desktop**, **Cursor**, **Claude Code**, and any MCP-compatib
 
 ## Quick Start
 
-### 1. Create a WordPress Application Password
+### 1. Clone and install
 
-In your WordPress admin: **Users → Your Profile → Application Passwords**
+The package is not yet published to npm. For now, install from source:
 
-Enter a name (e.g. "MCP Server") and click **Add New Application Password**. Copy the password.
+```bash
+git clone https://github.com/gocodebox/lifterlms-mcp.git
+cd lifterlms-mcp
+npm install
+```
 
-### 2. Configure Your MCP Client
+Note the absolute path to `src/index.js` — you'll use it in your MCP client config.
 
-**Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json`):
+### 2. Create a WordPress Application Password
+
+In your WordPress admin: **Users → Your Profile → Application Passwords**.
+
+Enter a name (e.g. "MCP Server") and click **Add New Application Password**. Copy the generated password (it's shown once).
+
+### 3. Configure your MCP client
+
+Add the following to your client's MCP servers config, replacing `/absolute/path/to/lifterlms-mcp/src/index.js` with the path from step 1. The same block works for Claude Desktop, Claude Code, Cursor, and any other MCP-compatible client — only the file location of the client's config differs.
 
 ```json
 {
   "mcpServers": {
     "lifterlms": {
-      "command": "npx",
-      "args": ["-y", "@gocodebox/lifterlms-mcp"],
+      "command": "node",
+      "args": ["/absolute/path/to/lifterlms-mcp/src/index.js"],
       "env": {
         "WP_URL": "https://your-site.com",
         "WP_APP_USER": "your-username",
@@ -32,25 +44,14 @@ Enter a name (e.g. "MCP Server") and click **Add New Application Password**. Cop
 }
 ```
 
-**Claude Code**:
+Common config file locations:
 
-```json
-{
-  "mcpServers": {
-    "lifterlms": {
-      "command": "npx",
-      "args": ["-y", "@gocodebox/lifterlms-mcp"],
-      "env": {
-        "WP_URL": "https://your-site.com",
-        "WP_APP_USER": "your-username",
-        "WP_APP_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx"
-      }
-    }
-  }
-}
-```
+- **Claude Desktop (macOS):** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Claude Desktop (Windows):** `%APPDATA%\Claude\claude_desktop_config.json`
+- **Claude Code:** `~/.claude/settings.json` (or use `claude mcp add` to add it interactively)
+- **Cursor:** `~/.cursor/mcp.json`
 
-### 3. Start Using It
+### 4. Start using it
 
 Ask your AI assistant things like:
 
@@ -61,6 +62,8 @@ Ask your AI assistant things like:
 - "Create a $49/month access plan for the Photography membership"
 
 ## Tools
+
+39 tools total, organized by resource. Every tool maps to one LifterLMS REST API call (`/wp-json/llms/v1/*`).
 
 ### Courses (7 tools)
 | Tool | Description |
@@ -135,13 +138,13 @@ Ask your AI assistant things like:
 
 ## Resources
 
-The server also provides read-only MCP resources for passive context:
+Three read-only MCP resources for passive context (no tool call required):
 
 | Resource | URI | Description |
 |----------|-----|-------------|
-| Site Info | `lifterlms://site/info` | Site name, URL, timezone |
-| Course Catalog | `lifterlms://courses/catalog` | Summary of all courses |
-| Membership Catalog | `lifterlms://memberships/catalog` | Summary of all memberships |
+| Site Info | `lifterlms://site/info` | Site name, description, URL, home URL, timezone |
+| Course Catalog | `lifterlms://courses/catalog` | Summary of all courses (id, title, status, permalink) |
+| Membership Catalog | `lifterlms://memberships/catalog` | Summary of all memberships (id, title, status, permalink) |
 
 ## Requirements
 
@@ -150,6 +153,13 @@ The server also provides read-only MCP resources for passive context:
 - **Application Passwords** enabled (default in WordPress 5.6+)
 - An admin user with LifterLMS management capabilities
 
+## Security
+
+- The MCP operates with the privileges of the configured WordPress Application Password. Treat it as a credential — keep it out of source control and rotate it if exposed.
+- Always use an `https://` WordPress URL. Sending Application Passwords over plain HTTP exposes them in transit.
+- Create a separate Application Password per MCP client / environment so you can revoke them independently.
+- To report a security vulnerability, see [`SECURITY.md`](SECURITY.md) and https://lifterlms.com/security/. Do not open a public issue.
+
 ## Development
 
 ```bash
@@ -157,12 +167,12 @@ git clone https://github.com/gocodebox/lifterlms-mcp.git
 cd lifterlms-mcp
 npm install
 
-# Test against a live site
+# Run the included smoke test against a live site
 cp test/.test.env.template test/.test.env
 # Edit test/.test.env with your credentials
 source test/.test.env && node test/test-courses.js
 
-# Run the server locally (stdio)
+# Run the server locally over stdio
 WP_URL=https://your-site.com WP_APP_USER=admin WP_APP_PASSWORD="xxxx xxxx" node src/index.js
 ```
 
@@ -184,4 +194,4 @@ The server is a thin translation layer. Every tool maps to one LifterLMS REST AP
 
 ## License
 
-GPL-3.0-or-later
+GPL-3.0-or-later. See [`LICENSE`](LICENSE).

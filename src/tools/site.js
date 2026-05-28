@@ -4,7 +4,7 @@ export function registerSiteResources(server) {
   server.resource(
     "site-info",
     "lifterlms://site/info",
-    "Site URL, WordPress version, and LifterLMS configuration",
+    "WordPress site identity: name, description, URL, home URL, and timezone",
     async () => {
       const info = await wpGet("/");
       return {

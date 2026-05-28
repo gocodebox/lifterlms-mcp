@@ -114,7 +114,7 @@ Organized by resource. Each tool maps to one LifterLMS REST API call.
 | `update_progress` | PATCH | `/llms/v1/students/{id}/progress/{post_id}` | Mark lessons complete, update progress |
 | `delete_progress` | DELETE | `/llms/v1/students/{id}/progress/{post_id}` | Reset progress |
 
-**Total: 36 tools** covering the full LifterLMS content and enrollment lifecycle.
+**Total: 39 tools** covering the full LifterLMS content and enrollment lifecycle.
 
 ### Resources (Read-Only Context)
 

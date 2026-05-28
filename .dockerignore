@@ -1,0 +1,16 @@
+.git
+.gitignore
+.dockerignore
+node_modules
+npm-debug.log
+*.log
+.env
+test/.test.env
+test/
+PLAN.md
+docs/
+README.md
+CHANGELOG.md
+LICENSE
+SECURITY.md
+.github/
