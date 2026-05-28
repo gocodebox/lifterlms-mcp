@@ -116,7 +116,7 @@ export function registerStudentTools(server) {
     {
       student_id: z.number().int().positive().describe("Student (user) ID"),
       post_id: z.number().int().positive().describe("Course or membership ID"),
-      status: z.string().describe("New enrollment status (e.g. enrolled, expired, cancelled)"),
+      status: z.enum(["enrolled", "expired", "cancelled"]).describe("New enrollment status"),
     },
     async ({ student_id, post_id, ...params }) => {
       const data = await apiPatch(`/students/${student_id}/enrollments/${post_id}`, params);
@@ -158,7 +158,7 @@ export function registerStudentTools(server) {
     {
       student_id: z.number().int().positive().describe("Student (user) ID"),
       post_id: z.number().int().positive().describe("Course or lesson ID"),
-      status: z.string().optional().describe("Progress status (e.g. complete, incomplete)"),
+      status: z.enum(["complete", "incomplete"]).optional().describe("Progress status"),
     },
     async ({ student_id, post_id, ...params }) => {
       const data = await apiPatch(`/students/${student_id}/progress/${post_id}`, params);

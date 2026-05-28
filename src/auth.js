@@ -13,6 +13,12 @@ export function initializeApiClient() {
 
   const baseURL = wpUrl.replace(/\/+$/, "");
 
+  if (baseURL.startsWith("http://") && !baseURL.startsWith("http://localhost") && !baseURL.startsWith("http://127.")) {
+    console.error(
+      `Warning: WP_URL is using plain HTTP (${baseURL}). Application Password credentials will be sent in plaintext. Use https:// in production.`
+    );
+  }
+
   const config = {
     baseURL,
     headers: { "Content-Type": "application/json" },
