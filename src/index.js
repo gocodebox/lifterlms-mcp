@@ -7,6 +7,7 @@ import { registerCourseTools } from "./tools/courses.js";
 import { registerMembershipTools } from "./tools/memberships.js";
 import { registerAccessPlanTools } from "./tools/access-plans.js";
 import { registerStudentTools } from "./tools/students.js";
+import { registerPageTools } from "./tools/pages.js";
 import { registerSiteResources } from "./tools/site.js";
 
 async function main() {
@@ -21,6 +22,7 @@ async function main() {
   registerMembershipTools(server);
   registerAccessPlanTools(server);
   registerStudentTools(server);
+  registerPageTools(server);
   registerSiteResources(server);
 
   const transport = new StdioServerTransport();
